@@ -1,7 +1,6 @@
 package eu.pb4.banhammer.impl.commands;
 
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import eu.pb4.banhammer.api.PunishmentType;
@@ -10,14 +9,13 @@ import eu.pb4.banhammer.impl.BanHammerImpl;
 import eu.pb4.banhammer.impl.config.Config;
 import eu.pb4.banhammer.impl.config.ConfigManager;
 import eu.pb4.banhammer.impl.config.data.DiscordMessageData;
-import eu.pb4.placeholders.api.Placeholders;
 import eu.pb4.placeholders.api.node.TextNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.HashMap;
@@ -42,7 +40,7 @@ public class UnpunishCommands {
                 .requires(ConfigManager.requirePermissionOrOp("unpunish/" + command))
                 .then(GeneralCommands.playerArgument("player")
                         .executes(ctx -> removePunishmentCommand(ctx, type))
-                        .then(argument("reason", StringArgumentType.greedyString())
+                        .then(argument("reason", StringArgument.greedyString())
                                 .executes(ctx -> removePunishmentCommand(ctx, type))
                         )
                 );

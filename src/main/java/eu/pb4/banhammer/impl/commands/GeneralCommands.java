@@ -1,7 +1,6 @@
 package eu.pb4.banhammer.impl.commands;
 
 import com.google.gson.Gson;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -21,6 +20,9 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerPlayer;
@@ -189,32 +191,22 @@ public class GeneralCommands {
 
 
     public static RequiredArgumentBuilder<CommandSourceStack, String> importArgument(String name) {
-        return Commands.argument(name, StringArgumentType.word())
-                .suggests((ctx, builder) -> {
-                    String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
-
-                    for (String type : BanHammerImpl.IMPORTERS.keySet()) {
-                        if (type.contains(remaining)) {
-                            builder.suggest(type);
-                        }
-                    }
-
-                    return builder.buildFuture();
-                });
+        return Commands.argument(name, StringArgument.word())
+                .suggests(new SuggestLiteralString(BanHammerImpl.IMPORTERS.keySet().stream().toList()).toBrigadier());
     }
 
     public static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument(String name) {
-        return Commands.argument(name, StringArgumentType.word())
-                .suggests((ctx, builder) -> {
+        return Commands.argument(name, StringArgument.word())
+                .suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> {
                     String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
 
-                    for (String player : ctx.getSource().getServer().getPlayerNames()) {
+                    for (String player : server.getPlayerNames()) {
                         if (player.toLowerCase(Locale.ROOT).contains(remaining)) {
                             builder.suggest(player);
                         }
                     }
 
                     return builder.buildFuture();
-                });
+                }));
     }
 }

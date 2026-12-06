@@ -6,6 +6,7 @@ import eu.pb4.banhammer.impl.BanHammerImpl;
 import eu.pb4.banhammer.impl.config.data.ConfigData;
 import eu.pb4.banhammer.impl.config.data.DiscordMessageData;
 import eu.pb4.banhammer.impl.config.data.MessageConfigData;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.permissions.PermissionLevel;
 import org.jetbrains.annotations.NotNull;
@@ -79,6 +80,6 @@ public class ConfigManager {
     @NotNull
     public static Predicate<CommandSourceStack> requirePermissionOrOp(@NotNull String permission) {
         Objects.requireNonNull(permission, "permission");
-        return (player) -> player.checkPermission(id(permission), PermissionLevel.byId(CONFIG.configData.defaultOpPermissionLevel));
+        return PermissionPredicates.custom((player) -> player.checkPermission(id(permission), PermissionLevel.byId(CONFIG.configData.defaultOpPermissionLevel)), false);
     }
 }

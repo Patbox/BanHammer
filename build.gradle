@@ -35,13 +35,13 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 
-	implementation include("org.xerial:sqlite-jdbc:3.53.4.0")
-	implementation include('com.mysql:mysql-connector-j:26.7.0')
-	implementation include('org.postgresql:postgresql:42.7.13')
+	implementation include("org.xerial:sqlite-jdbc:3.54.1.0")
+	implementation include('com.mysql:mysql-connector-j:26.10.0')
+	implementation include('org.postgresql:postgresql:42.7.15')
 
-	implementation include("eu.pb4:sgui:2.2.0+26.3")
+	implementation include("eu.pb4:sgui:2.3.0+26.4")
 
-	implementation include("eu.pb4:placeholder-api:3.2.0+26.3")
+	implementation include("eu.pb4:placeholder-api:3.3.0+26.4")
 
 
 	// PSA: Some older mods, compiled on Loom 0.2.1, might have outdated Maven POMs.

@@ -1,6 +1,5 @@
 package eu.pb4.banhammer.impl.commands;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import eu.pb4.banhammer.api.PunishmentData;
@@ -12,6 +11,7 @@ import eu.pb4.banhammer.impl.config.ConfigManager;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.PermissionLevel;
 
@@ -44,12 +44,12 @@ public class PunishCommands {
         return literal(command)
                 .requires(ConfigManager.requirePermissionOrOp("punish/" + command))
                 .then(temp ? GeneralCommands.playerArgument("player")
-                                .then(argument("duration", StringArgumentType.word())
+                                .then(argument("duration", StringArgument.word())
                                         .executes(ctx -> punishCommand(ctx, true, type))
-                                        .then(argument("reason", StringArgumentType.greedyString())
+                                        .then(argument("reason", StringArgument.greedyString())
                                                 .executes(ctx -> punishCommand(ctx, true, type))
                                         ))
-                                : GeneralCommands.playerArgument("player").then(argument("reason", StringArgumentType.greedyString())
+                                : GeneralCommands.playerArgument("player").then(argument("reason", StringArgument.greedyString())
                                 .executes(ctx -> punishCommand(ctx, false, type))
                         ).executes(ctx -> punishCommand(ctx, false, type))
 
